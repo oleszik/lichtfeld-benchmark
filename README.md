@@ -13,6 +13,8 @@ After the repository is accessible to you, open Studio's Python console:
 ```python
 import lichtfeld as lf
 lf.plugins.install("oleszik/lichtfeld-benchmark")
+# If it is installed but not loaded:
+# lf.plugins.load("lichtfeld_benchmark")
 ```
 
 If GitHub installation is unavailable (for example a private repository), clone or download this repository, then copy its contents into a single folder named `lichtfeld_benchmark` inside `~/.lichtfeld/plugins/`. Do not add a second nested repository folder. On Windows this is normally `%USERPROFILE%\.lichtfeld\plugins\lichtfeld_benchmark`. Open the plugin manager, refresh and load the Benchmark plugin. Plugin-local dependencies are NumPy and Pillow. Use the plugin manager to install them rather than modifying Studio's embedded Python manually.

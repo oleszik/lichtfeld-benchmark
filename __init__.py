@@ -40,6 +40,7 @@ def _submit(label, fn):
 
 def _snapshot(root):
     # Every native read is performed on the panel/main thread, never the worker.
+    if not str(root).strip(): raise ValueError("Enter an output folder.")
     if not lf.has_trainer(): raise RuntimeError("No trainer is loaded")
     state = str(lf.trainer_state())
     meta={"kind":"trainer_snapshot","captured_utc":utc_now(),"trainer_state":state,
@@ -124,13 +125,16 @@ class BenchmarkPanel(lf.ui.Panel):
         with _job_lock:
             busy,status=_job_busy,_job_status
         if not busy and ui.button_styled("Evaluate matched images","primary"):
-            ref,ren,split=self.reference,self.renders,self.split
-            path=new_run(self.root,"quality")
-            def work():
-                evaluate(ref,ren,path,split)
-                build_report(path)
-                return path
-            _submit("Scoring images locally…",work)
+            ref,ren,split=self.reference.strip(),self.renders.strip(),self.split
+            if not (ref and ren and self.root.strip()):
+                self.notice="Enter both input folders and an output folder."
+            else:
+                path=new_run(self.root,"quality")
+                def work():
+                    evaluate(ref,ren,path,split)
+                    build_report(path)
+                    return path
+                _submit("Scoring images locally…",work)
         ui.text(status)
         ui.text_disabled("PSNR and Gaussian-window SSIM. LPIPS is optional in the standalone CLI.")
         ui.separator()
