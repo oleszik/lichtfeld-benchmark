@@ -4,7 +4,7 @@ A standalone, local-first evaluation plugin for **LichtFeld Studio**. Measure tr
 
 This is an independent community project, not an official LichtFeld Studio component. It does not depend on any drone-mapping project.
 
-**Status:** v0.1.0 development preview. The plugin targets the documented LichtFeld Studio v0.5.5 / plugin API v1 contract; its Python core is tested independently. The native in-app integration still needs a Windows/Linux Studio smoke test.
+**Status:** v0.1.1 development preview. The plugin targets the documented LichtFeld Studio v0.5.5 / plugin API v1 contract; its Python core is tested independently. The native in-app integration still needs a Windows/Linux Studio smoke test.
 
 ## Install in LichtFeld Studio
 
@@ -17,7 +17,9 @@ lf.plugins.install("oleszik/lichtfeld-benchmark")
 # lf.plugins.load("lichtfeld_benchmark")
 ```
 
-If GitHub installation is unavailable (for example a private repository), clone or download this repository, then copy its contents into a single folder named `lichtfeld_benchmark` inside `~/.lichtfeld/plugins/`. Do not add a second nested repository folder. On Windows this is normally `%USERPROFILE%\.lichtfeld\plugins\lichtfeld_benchmark`. Open the plugin manager, refresh and load the Benchmark plugin. Plugin-local dependencies are NumPy and Pillow. Use the plugin manager to install them rather than modifying Studio's embedded Python manually.
+If GitHub installation is unavailable (for example a private repository), clone or download this repository, then copy its contents into a single folder named `lichtfeld_benchmark` inside `~/.lichtfeld/plugins/`. Do not add a second nested repository folder. On Windows this is normally `%USERPROFILE%\.lichtfeld\plugins\lichtfeld_benchmark`. Open the plugin manager, refresh and load the Benchmark plugin. Plugin-local dependencies are NumPy and Pillow. Use the plugin manager to install them rather than modifying Studio's embedded Python manually. LPIPS/PyTorch are deliberately not listed in the plugin manifest, so the plugin installer does not need to resolve large optional ML dependencies; the optional LPIPS CLI installation is described below.
+
+Already installed v0.1.0? Save any active project, finish training, and run `lf.plugins.update("lichtfeld_benchmark")` to install v0.1.1, which fixes the panel drawing after Apply output folder.
 
 The plugin registers a **Benchmark** tab in the main panel. If it does not appear, use the console to inspect `lf.plugins` and the plugin's log. The host SDK details are documented in the [v0.5.5 development guide](https://github.com/MrNeRF/LichtFeld-Studio/blob/v0.5.5/docs/plugins/getting-started.md) and [API reference](https://github.com/MrNeRF/LichtFeld-Studio/blob/v0.5.5/docs/plugins/api-reference.md).
 

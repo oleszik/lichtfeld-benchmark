@@ -103,11 +103,11 @@ class BenchmarkPanel(lf.ui.Panel):
                 self.notice="Output folder applied to future runs."
             else: self.notice="Enter an output folder."
         state=_recorder.state()
-        ui.text(state["status"])
+        ui.text_wrapped(state["status"])
         if state["recording"]:
-            ui.text(f"Training samples: {state['samples']}")
+            ui.label(f"Training samples: {state['samples']}")
             for gpu in state["gpu"]:
-                ui.text(f"{gpu['gpu_name']}: peak {gpu['peak_used_mib']:.0f} / {gpu['total_mib']:.0f} MiB")
+                ui.label(f"{gpu['gpu_name']}: peak {gpu['peak_used_mib']:.0f} / {gpu['total_mib']:.0f} MiB")
         ui.text_disabled("GPU memory is device-wide and sampled, not a process-specific maximum.")
         if ui.button_styled("Save current trainer snapshot","secondary"):
             try: _snapshot(self.root)
@@ -135,7 +135,7 @@ class BenchmarkPanel(lf.ui.Panel):
                     build_report(path)
                     return path
                 _submit("Scoring images locally…",work)
-        ui.text(status)
+        ui.text_wrapped(status)
         ui.text_disabled("PSNR and Gaussian-window SSIM. LPIPS is optional in the standalone CLI.")
         ui.separator()
         ui.heading("Free-view evidence")
@@ -146,7 +146,7 @@ class BenchmarkPanel(lf.ui.Panel):
                 result=lf.export_viewport_image(str(path/"view.png"))
                 self.notice=f"Viewport exported to {path}" if (path/"view.png").is_file() else f"Export did not create an image: {result}"
             except Exception as exc: self.notice=f"Export error: {exc}"
-        if self.notice: ui.text(self.notice)
+        if self.notice: ui.text_wrapped(self.notice)
 
 def on_load():
     global _recorder,_hooks

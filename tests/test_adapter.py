@@ -16,11 +16,14 @@ class Hooks:
     def clear(self): self.callbacks.clear()
 
 class UI:
-    def heading(self,x): pass
-    def text(self,x): pass
+    # Match the LichtFeld v0.5.5 UILayout contract: there is no text() method.
+    def __init__(self): self.headings=[]; self.buttons=[]; self.labels=[]
+    def heading(self,x): self.headings.append(x)
+    def label(self,x): self.labels.append(x)
+    def text_wrapped(self,x): self.labels.append(x)
     def text_disabled(self,x): pass
     def input_text_with_hint(self,*args): return False,args[-1]
-    def button_styled(self,*args): return False
+    def button_styled(self,*args): self.buttons.append(args[0]); return False
     def checkbox(self,*args): return False,args[-1]
     def separator(self): pass
 
@@ -43,9 +46,19 @@ class HostAdapterTest(unittest.TestCase):
             hooks=plugin._hooks
             try:
                 self.assertEqual(len(classes),1)
-                classes[0]().draw(UI())
+                panel=classes[0]()
+                ui=UI()
+                panel.draw(ui)
+                self.assertEqual(ui.headings, ["Training benchmark", "Reconstruction quality", "Free-view evidence"])
+                self.assertIn("Save current trainer snapshot",ui.buttons)
+                self.assertIn("Evaluate matched images",ui.buttons)
+                self.assertIn("Export current viewport image",ui.buttons)
+                self.assertTrue(any("waiting" in s.lower() for s in ui.labels))
                 hooks.callbacks["start"]({"iteration":0,"loss":1,"num_splats":5,"iterations":100})
                 hooks.callbacks["step"]({"iteration":100,"loss":.25,"num_splats":10,"iterations":100})
+                active_ui=UI()
+                panel.draw(active_ui)
+                self.assertTrue(any("Training samples:" in s for s in active_ui.labels))
                 hooks.callbacks["end"]({"iteration":100,"loss":.25,"num_splats":10,"iterations":100,"terminal_state":"completed"})
             finally:
                 plugin.on_unload()

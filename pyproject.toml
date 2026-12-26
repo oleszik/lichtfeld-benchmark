@@ -1,14 +1,11 @@
 [project]
 name = "lichtfeld_benchmark"
-version = "0.1.0"
+version = "0.1.1"
 description = "Read-only training telemetry and reconstruction evaluation for LichtFeld Studio"
 authors = [{name = "LichtFeld Benchmark contributors"}]
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24", "Pillow>=10"]
 license = {text = "MIT"}
-
-[project.optional-dependencies]
-perceptual = ["lpips>=0.1.4", "torch", "torchvision"]
 
 [tool.lichtfeld]
 hot_reload = true
